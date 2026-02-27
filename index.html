@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simply Rugby - Online Help Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #3949ab 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.85;
+            font-weight: 300;
+            position: relative;
+        }
+
+        .header .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-top: 15px;
+            position: relative;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+            padding: 30px 20px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 20px;
+            align-self: flex-start;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+        }
+
+        .sidebar-inner {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            padding: 20px;
+        }
+
+        .sidebar h3 {
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #999;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            color: #555;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.9em;
+            transition: all 0.2s;
+            margin-bottom: 2px;
+        }
+
+        .sidebar a:hover {
+            background: #e8eaf6;
+            color: #1a237e;
+        }
+
+        .sidebar a.active {
+            background: #1a237e;
+            color: white;
+        }
+
+        .sidebar a .icon {
+            font-size: 1.1em;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            padding: 35px 40px;
+            margin-bottom: 25px;
+            scroll-margin-top: 20px;
+        }
+
+        .section h2 {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: #1a237e;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section h2 .section-icon {
+            font-size: 1.2em;
+        }
+
+        .section .section-divider {
+            height: 3px;
+            width: 50px;
+            background: linear-gradient(90deg, #1a237e, #3949ab);
+            border-radius: 2px;
+            margin-bottom: 20px;
+        }
+
+        .section h3 {
+            font-size: 1.15em;
+            font-weight: 600;
+            color: #333;
+            margin: 25px 0 10px;
+        }
+
+        .section p {
+            margin-bottom: 12px;
+            color: #555;
+        }
+
+        .section ul, .section ol {
+            margin: 10px 0 15px 20px;
+            color: #555;
+        }
+
+        .section li {
+            margin-bottom: 8px;
+            padding-left: 5px;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #1976d2;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+
+        .info-box .info-title {
+            font-weight: 600;
+            color: #1565c0;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-box p {
+            color: #1565c0;
+            margin: 0;
+            font-size: 0.92em;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: #fff8e1;
+            border-left: 4px solid #f9a825;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+
+        .warning-box .warning-title {
+            font-weight: 600;
+            color: #e65100;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .warning-box p {
+            color: #bf360c;
+            margin: 0;
+            font-size: 0.92em;
+        }
+
+        /* Success Box */
+        .success-box {
+            background: #e8f5e9;
+            border-left: 4px solid #43a047;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+
+        .success-box .success-title {
+            font-weight: 600;
+            color: #2e7d32;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .success-box p {
+            color: #2e7d32;
+            margin: 0;
+            font-size: 0.92em;
+        }
+
+        /* Steps */
+        .steps {
+            counter-reset: step-counter;
+            list-style: none;
+            margin: 15px 0;
+            padding: 0;
+        }
+
+        .steps li {
+            counter-increment: step-counter;
+            position: relative;
+            padding: 12px 15px 12px 55px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .steps li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            background: #1a237e;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        /* Table */
+        .help-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.92em;
+        }
+
+        .help-table th {
+            background: #1a237e;
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .help-table th:first-child {
+            border-radius: 8px 0 0 0;
+        }
+
+        .help-table th:last-child {
+            border-radius: 0 8px 0 0;
+        }
+
+        .help-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e9ecef;
+            color: #555;
+        }
+
+        .help-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .help-table tr:hover {
+            background: #e8eaf6;
+        }
+
+        /* Keyboard Shortcut */
+        kbd {
+            background: #e9ecef;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 0.85em;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            color: #495057;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+            font-size: 0.85em;
+        }
+
+        .footer a {
+            color: #1a237e;
+            text-decoration: none;
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            background: #1a237e;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3em;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(26,35,126,0.3);
+            transition: all 0.3s;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .back-to-top:hover {
+            background: #283593;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(26,35,126,0.4);
+        }
+
+        .back-to-top.show {
+            display: flex;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .sidebar {
+                width: 100%;
+                position: static;
+                max-height: none;
+            }
+
+            .sidebar-inner {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+                padding: 15px;
+            }
+
+            .sidebar h3 {
+                width: 100%;
+            }
+
+            .sidebar a {
+                padding: 8px 12px;
+                font-size: 0.82em;
+            }
+
+            .section {
+                padding: 25px 20px;
+            }
+
+            .header {
+                padding: 40px 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.4em;
+            }
+
+            .section h2 {
+                font-size: 1.3em;
+            }
+
+            .steps li {
+                padding-left: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>🏉 Simply Rugby</h1>
+        <div class="subtitle">Player Management System — Online Help Guide</div>
+        <div class="badge">📖 Version 1.0 | Last Updated: February 2026</div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="container">
+
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-inner">
+                <h3>Contents</h3>
+                <a href="#overview"><span class="icon">📋</span> System Overview</a>
+                <a href="#login"><span class="icon">🔐</span> Login</a>
+                <a href="#dashboard"><span class="icon">🏠</span> Dashboard Layout</a>
+                <a href="#players"><span class="icon">👥</span> Player Profiles</a>
+                <a href="#matches"><span class="icon">🏟️</span> Match Records</a>
+                <a href="#skills"><span class="icon">⭐</span> Skill Assessment</a>
+                <a href="#personal"><span class="icon">👤</span> Personal Information</a>
+                <a href="#statistics"><span class="icon">📊</span> Statistics</a>
+                <a href="#settings"><span class="icon">⚙️</span> Settings</a>
+                <a href="#logout"><span class="icon">🚪</span> Logout</a>
+                <a href="#help"><span class="icon">❓</span> Help Feature</a>
+                <a href="#troubleshooting"><span class="icon">🔧</span> Troubleshooting</a>
+                <a href="#contact"><span class="icon">📞</span> Contact Support</a>
+            </div>
+        </nav>
+
+        <!-- Content Area -->
+        <main class="content">
+
+            <!-- Section 1: Overview -->
+            <div class="section" id="overview">
+                <h2><span class="section-icon">📋</span> System Overview</h2>
+                <div class="section-divider"></div>
+                <p>The Simply Rugby Player Management System is a desktop application designed for the Simply Rugby club to manage player data, match records, skill assessments, and team statistics. The system provides a centralised platform for club administrators and coaches to efficiently organise and track all aspects of player management.</p>
+
+                <h3>User Roles</h3>
+                <p>The system supports two types of user accounts, each with different levels of access and functionality:</p>
+
+                <table class="help-table">
+                    <thead>
+                        <tr>
+                            <th>Role</th>
+                            <th>Access Level</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Admin</strong></td>
+                            <td>Full Access</td>
+                            <td>Can manage all players, matches, skills, statistics, settings, and user accounts</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Coach</strong></td>
+                            <td>Limited Access</td>
+                            <td>Can view and manage player information, matches, and skills relevant to their coaching duties</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <div class="info-title">💡 Tip</div>
+                    <p>If you are unsure which role you have been assigned, check the header bar after logging in — your role is displayed next to your name.</p>
+                </div>
+            </div>
+
+            <!-- Section 2: Login -->
+            <div class="section" id="login">
+                <h2><span class="section-icon">🔐</span> Login</h2>
+                <div class="section-divider"></div>
+                <p>To access the system, you must log in with valid credentials provided by the club administrator.</p>
+
+                <h3>How to Log In</h3>
+                <ol class="steps">
+                    <li>Launch the Simply Rugby application from your desktop.</li>
+                    <li>Enter your <strong>Username</strong> in the username field.</li>
+                    <li>Enter your <strong>Password</strong> in the password field.</li>
+                    <li>Click the <strong>LOGIN</strong> button to access the system.</li>
+                </ol>
+
+                <div class="warning-box">
+                    <div class="warning-title">⚠️ Important</div>
+                    <p>Passwords are case-sensitive. Make sure Caps Lock is off when entering your password. After multiple failed attempts, your account may be temporarily locked.</p>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-title">💡 Tip</div>
+                    <p>If you have forgotten your password, please contact your system administrator to reset it.</p>
+                </div>
+            </div>
+
+            <!-- Section 3: Dashboard -->
+            <div class="section" id="dashboard">
+                <h2><span class="section-icon">🏠</span> Dashboard Layout</h2>
+                <div class="section-divider"></div>
+                <p>After logging in, you will be taken to the main dashboard. The dashboard is divided into three areas:</p>
+
+                <h3>Header Bar</h3>
+                <p>The header bar is located at the top of the window. It displays the application title, your username and role, and provides quick access to the <strong>❓ HELP</strong> and <strong>🚪 LOGOUT</strong> buttons. These buttons are always visible regardless of which page you are viewing.</p>
+
+                <h3>Navigation Sidebar</h3>
+                <p>The sidebar is located on the left side of the window. It contains navigation buttons for each feature of the system. Clicking a button will load the corresponding page into the main content area. The available buttons depend on your user role.</p>
+
+                <h3>Main Content Area</h3>
+                <p>The main content area occupies the largest portion of the window. It displays the currently selected page, such as Player Profiles, Match Records, or Statistics. Content changes dynamically as you navigate using the sidebar buttons.</p>
+
+                <div class="info-box">
+                    <div class="info-title">💡 Tip</div>
+                    <p>The sidebar highlights the currently active page, making it easy to see where you are in the application at all times.</p>
+                </div>
+            </div>
+
+            <!-- Section 4: Player Profiles -->
+            <div class="section" id="players">
+                <h2><span class="section-icon">👥</span> Player Profiles</h2>
+                <div class="section-divider"></div>
+                <p>The Player Profiles page allows you to view, search, add, edit, and delete player records in the system.</p>
+
+                <h3>Viewing Players</h3>
+                <p>All registered players are displayed in a data table. You can scroll through the list or use the search functionality to find a specific player.</p>
+
+                <h3>Searching for a Player</h3>
+                <ol class="steps">
+                    <li>Navigate to the <strong>Player Profiles</strong> page from the sidebar.</li>
+                    <li>Type the player's name or other details into the <strong>Search</strong> box.</li>
+                    <li>The table will automatically filter results as you type.</li>
+                </ol>
+
+                <h3>Adding a New Player</h3>
+                <ol class="steps">
+                    <li>Click the <strong>Add Player</strong> button.</li>
+                    <li>Fill in all required fields including name, date of birth, position, and contact details.</li>
+                    <li>Click <strong>Save</strong> to add the player to the database.</li>
+                </ol>
+
+                <h3>Editing a Player</h3>
+                <ol class="steps">
+                    <li>Select the player you wish to edit from the table.</li>
+                    <li>Click the <strong>Edit</strong> button.</li>
+                    <li>Modify the desired fields.</li>
+                    <li>Click <strong>Save</strong> to update the record.</li>
+                </ol>
+
+                <h3>Deleting a Player</h3>
+                <ol class="steps">
+                    <li>Select the player you wish to remove from the table.</li>
+                    <li>Click the <strong>Delete</strong> button.</li>
+                    <li>Confirm the deletion in the dialog box that appears.</li>
+                </ol>
+
+                <div class="warning-box">
+                    <div class="warning-title">⚠️ Warning</div>
+                    <p>Deleting a player is permanent and cannot be undone. All associated data including match records and skill assessments will also be removed. Please double-check before confirming deletion.</p>
+                </div>
+            </div>
+
+            <!-- Section 5: Match Records -->
+            <div class="section" id="matches">
+                <h2><span class="section-icon">🏟️</span> Match Records</h2>
+                <div class="section-divider"></div>
+                <p>The Match Records page allows you to manage all match data including dates, opponents, venues, and scores.</p>
+
+                <h3>Viewing Match Records</h3>
+                <p>All matches are displayed in a table sorted by date. You can view details including the date of the match, the opposing team, the venue, and the final score.</p>
+
+                <h3>Adding a New Match</h3>
+                <ol class="steps">
+                    <li>Click the <strong>Add Match</strong> button.</li>
+                    <li>Enter the match details: date, opponent name, venue, and score.</li>
+                    <li>Click <strong>Save</strong> to record the match.</li>
+                </ol>
+
+                <h3>Editing a Match</h3>
+                <ol class="steps">
+                    <li>Select the match record you wish to edit.</li>
+                    <li>Click the <strong>Edit</strong> button.</li>
+                    <li>Update the relevant fields.</li>
+                    <li>Click <strong>Save</strong> to apply changes.</li>
+                </ol>
+
+                <h3>Deleting a Match</h3>
+                <ol class="steps">
+                    <li>Select the match you wish to remove.</li>
+                    <li>Click the <strong>Delete</strong> button.</li>
+                    <li>Confirm the deletion when prompted.</li>
+                </ol>
+
+                <div class="warning-box">
+                    <div class="warning-title">⚠️ Warning</div>
+                    <p>Deleting a match record is permanent. Ensure you have selected the correct record before confirming.</p>
+                </div>
+            </div>
+
+            <!-- Section 6: Skill Assessment -->
+            <div class="section" id="skills">
+                <h2><span class="section-icon">⭐</span> Skill Assessment</h2>
+                <div class="section-divider"></div>
+                <p>The Skill Assessment feature enables coaches and admins to record and track player skills over time.</p>
+
+                <h3>Recording a New Assessment</h3>
+                <ol class="steps">
+                    <li>Navigate to <strong>Skill Records</strong> from the sidebar.</li>
+                    <li>Select the player you wish to assess.</li>
+                    <li>Enter skill ratings for each category (e.g., passing, tackling, kicking).</li>
+                    <li>Click <strong>Save</strong> to record the assessment.</li>
+                </ol>
+
+                <h3>Viewing Assessment History</h3>
+                <p>You can view a player's full assessment history to track their progress and development over time. Previous assessments are listed with dates and scores for each skill category.</p>
+
+                <div class="info-box">
+                    <div class="info-title">💡 Tip</div>
+                    <p>Regular skill assessments help coaches identify areas where players need improvement and track progress throughout the season.</p>
+                </div>
+            </div>
+
+            <!-- Section 7: Personal Information -->
+            <div class="section" id="personal">
+                <h2><span class="section-icon">👤</span> Personal Information</h2>
+                <div class="section-divider"></div>
+                <p>The Personal Information page displays your own account details and allows you to update certain profile fields.</p>
+
+                <h3>Viewing Your Profile</h3>
+                <p>Click <strong>Personal Info</strong> in the sidebar to view your account information, including your name, email, role, and account ID.</p>
+
+                <h3>Editing Your Profile</h3>
+                <ol class="steps">
+                    <li>Navigate to the <strong>Personal Info</strong> page.</li>
+                    <li>Click the <strong>Edit</strong> button.</li>
+                    <li>Update the editable fields such as name, email, or phone number.</li>
+                    <li>Click <strong>Save</strong> to apply your changes.</li>
+                </ol>
+
+                <div class="info-box">
+                    <div class="info-title">💡 Note</div>
+                    <p>Some fields such as your <strong>User ID</strong> and <strong>Role</strong> are read-only and cannot be changed. If you need to update these fields, please contact your system administrator.</p>
+                </div>
+            </div>
+
+            <!-- Section 8: Statistics -->
+            <div class="section" id="statistics">
+                <h2><span class="section-icon">📊</span> Statistics</h2>
+                <div class="section-divider"></div>
+                <p>The Statistics page provides visual charts and reports to help you analyse team and player performance data.</p>
+
+                <h3>Available Reports</h3>
+                <p>The statistics section includes various reports and visual charts that summarise key data points, including:</p>
+                <ul>
+                    <li><strong>Team Performance:</strong> Win/loss records and score trends over the season.</li>
+                    <li><strong>Player Statistics:</strong> Individual performance metrics and comparison charts.</li>
+                    <li><strong>Skill Progress:</strong> Visual tracking of player skill development over time.</li>
+                </ul>
+
+                <div class="info-box">
+                    <div class="info-title">💡 Tip</div>
+                    <p>Use the statistics page regularly to identify trends and make informed decisions about team selection and training focus areas.</p>
+                </div>
+            </div>
+
+            <!-- Section 9: Settings -->
+            <div class="section" id="settings">
+                <h2><span class="section-icon">⚙️</span> Settings</h2>
+                <div class="section-divider"></div>
+                <p>The Settings page is available to <strong>Admin users only</strong> and provides system configuration options.</p>
+
+                <h3>Available Settings</h3>
+                <ul>
+                    <li><strong>User Account Management:</strong> Create, edit, or deactivate user accounts for coaches and other admins.</li>
+                    <li><strong>System Preferences:</strong> Configure application-wide settings and defaults.</li>
+                    <li><strong>Data Management:</strong> Manage database operations and data integrity.</li>
+                </ul>
+
+                <div class="warning-box">
+                    <div class="warning-title">⚠️ Admin Only</div>
+                    <p>The Settings page is restricted to Admin users. Coach users will not see this option in their navigation sidebar.</p>
+                </div>
+            </div>
+
+            <!-- Section 10: Logout -->
+            <div class="section" id="logout">
+                <h2><span class="section-icon">🚪</span> Logout</h2>
+                <div class="section-divider"></div>
+                <p>To securely end your session and return to the login screen, use the Logout function.</p>
+
+                <h3>How to Logout</h3>
+                <ol class="steps">
+                    <li>Click the <strong>🚪 LOGOUT</strong> button located in the top-right corner of the header bar.</li>
+                    <li>A confirmation dialog will appear asking if you are sure you want to log out.</li>
+                    <li>Click <strong>Yes</strong> to confirm and return to the login screen, or <strong>No</strong> to cancel and stay on the dashboard.</li>
+                </ol>
+
+                <div class="warning-box">
+                    <div class="warning-title">⚠️ Important</div>
+                    <p>Always log out when you have finished using the system, especially on shared computers. This helps protect your account and player data from unauthorised access.</p>
+                </div>
+            </div>
+
+            <!-- Section 11: Help Feature -->
+            <div class="section" id="help">
+                <h2><span class="section-icon">❓</span> Help Feature</h2>
+                <div class="section-divider"></div>
+                <p>The system provides two ways to access help and support information:</p>
+
+                <h3>Offline Help (In-Application)</h3>
+                <p>An offline help guide is built directly into the application. Click the <strong>❓ HELP</strong> button in the header bar to open a comprehensive help window. This guide contains the same information as this online page and is accessible without any internet connection.</p>
+
+                <h3>Online Help (This Page)</h3>
+                <p>You are currently viewing the online help guide. This page is hosted on the internet and can be accessed from any device with a web browser. The online guide is updated periodically and may contain additional information not yet included in the offline version.</p>
+
+                <div class="success-box">
+                    <div class="success-title">✅ Recommendation</div>
+                    <p>If you are experiencing an issue that the offline help guide cannot resolve, try visiting this online help page for the latest troubleshooting information and updates.</p>
+                </div>
+            </div>
+
+            <!-- Section 12: Troubleshooting -->
+            <div class="section" id="troubleshooting">
+                <h2><span class="section-icon">🔧</span> Troubleshooting</h2>
+                <div class="section-divider"></div>
+                <p>If you encounter issues while using the system, refer to the common problems and solutions below.</p>
+
+                <table class="help-table">
+                    <thead>
+                        <tr>
+                            <th>Problem</th>
+                            <th>Possible Cause</th>
+                            <th>Solution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Cannot log in</td>
+                            <td>Incorrect username or password</td>
+                            <td>Check for typos and ensure Caps Lock is off. Contact your admin if the problem persists.</td>
+                        </tr>
+                        <tr>
+                            <td>Data not saving</td>
+                            <td>Required fields are empty or contain invalid data</td>
+                            <td>Ensure all required fields are filled in correctly. Check for red error indicators on input fields.</td>
+                        </tr>
+                        <tr>
+                            <td>Page not loading</td>
+                            <td>Application error or corrupted data</td>
+                            <td>Try navigating to a different page and then back. If the issue continues, restart the application.</td>
+                        </tr>
+                        <tr>
+                            <td>Cannot delete a record</td>
+                            <td>The record may have linked dependencies</td>
+                            <td>Check if the record is referenced by other data. Remove dependencies first before deleting.</td>
+                        </tr>
+                        <tr>
+                            <td>Settings page not visible</td>
+                            <td>You are logged in as a Coach</td>
+                            <td>The Settings page is only available to Admin users. Contact your admin for access.</td>
+                        </tr>
+                        <tr>
+                            <td>Application crashes on startup</td>
+                            <td>Database connection issue</td>
+                            <td>Ensure the database file is present and not corrupted. Reinstall the application if necessary.</td>
+                        </tr>
+                        <tr>
+                            <td>Charts not displaying</td>
+                            <td>Insufficient data available</td>
+                            <td>Statistics require data to be present. Add player and match records before viewing charts.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <div class="info-title">💡 General Tip</div>
+                    <p>If restarting the application does not resolve your issue, try restarting your computer. If the problem persists, contact your system administrator for further assistance.</p>
+                </div>
+            </div>
+
+            <!-- Section 13: Contact Support -->
+            <div class="section" id="contact">
+                <h2><span class="section-icon">📞</span> Contact Support</h2>
+                <div class="section-divider"></div>
+                <p>If you need further assistance beyond what this help guide provides, please contact the system support team through one of the following methods:</p>
+
+                <table class="help-table">
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Details</th>
+                            <th>Availability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Email</strong></td>
+                            <td>support@simplyrugby.example.com</td>
+                            <td>Response within 24 hours</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phone</strong></td>
+                            <td>+44 (0) 1234 567890</td>
+                            <td>Mon–Fri, 9:00 AM – 5:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td><strong>In Person</strong></td>
+                            <td>Visit the club office and speak with your system administrator</td>
+                            <td>During club opening hours</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <div class="info-title">💡 Before Contacting Support</div>
+                    <p>Please try the troubleshooting steps above first. When contacting support, include a description of the problem, any error messages you see, and the steps you took before the issue occurred. This will help us resolve your issue more quickly.</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2026 Simply Rugby Player Management System. All rights reserved.</p>
+        <p style="margin-top: 5px;">This online help guide is maintained by the Simply Rugby development team.</p>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" title="Back to Top">↑</button>
+
+    <script>
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth Scrolling for Sidebar Links
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetEl = document.getElementById(targetId);
+                if (targetEl) {
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+
+                // Update active state
+                document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // Update active sidebar link on scroll
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('.sidebar a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
